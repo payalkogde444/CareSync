@@ -1,0 +1,48 @@
+# Java and Maven
+target/
+*.class
+*.log
+
+# Spring Tool Suite and Eclipse
+.metadata/
+.settings/
+.classpath
+.project
+.factorypath
+.sts4-cache/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# React and Node.js
+node_modules/
+dist/
+build/
+coverage/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+application-local.properties
+application-local.yml
+application-local.yaml
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.jks
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary files
+*.tmp
+*.swp
