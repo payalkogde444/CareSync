@@ -1,4 +1,4 @@
-# \# CareSync - Smart Healthcare Appointment \& Consultation Management System
+# \# SmartCivic - Real-Time Civic Complaint Management System
 
 # 
 
@@ -6,21 +6,59 @@
 
 # 
 
-# CareSync is a full-stack healthcare appointment and consultation
+# SmartCivic is a full-stack civic complaint management platform
 
-# management system designed to connect patients with doctors through
+# designed to bridge the communication gap between citizens and
 
-# a centralized digital platform.
+# municipal authorities.
 
 # 
 
-# The application aims to provide secure user authentication,
+# The system aims to enable citizens to report civic issues,
 
-# doctor discovery, appointment scheduling, online consultation
+# track complaint progress and receive real-time notifications.
 
-# payments and consultation management using a microservices
+# 
 
-# architecture.
+# Municipal employees can manage assigned complaints and update
+
+# their resolution status, while administrators manage departments,
+
+# employees, complaint categories and assignments.
+
+# 
+
+# The application follows a microservices architecture to provide
+
+# scalability, modularity, security and fault tolerance.
+
+# 
+
+# \## Problem Statement
+
+# 
+
+# Traditional civic complaint management systems face challenges
+
+# such as:
+
+# 
+
+# \- Lack of transparency in complaint resolution.
+
+# \- Delayed complaint assignment and resolution.
+
+# \- Limited communication between citizens and authorities.
+
+# \- Difficulty tracking complaint status.
+
+# \- Lack of accountability and timely notifications.
+
+# 
+
+# SmartCivic aims to address these challenges through a centralized
+
+# digital platform with distributed backend services.
 
 # 
 
@@ -28,19 +66,21 @@
 
 # 
 
-# \- Simplify healthcare appointment booking.
+# \- Simplify civic complaint registration.
 
-# \- Provide secure authentication and authorization.
+# \- Provide real-time complaint status tracking.
 
-# \- Manage doctor profiles and availability.
+# \- Enable department-based complaint routing.
 
-# \- Prevent duplicate appointment bookings.
+# \- Support employee assignment and SLA escalation.
 
-# \- Enable secure online payments using Razorpay Test Mode.
+# \- Provide secure role-based access.
+
+# \- Enable location-based complaint visualization.
+
+# \- Deliver real-time notifications.
 
 # \- Implement independently deployable microservices.
-
-# \- Provide role-based dashboards.
 
 # 
 
@@ -48,11 +88,127 @@
 
 # 
 
-# \- Patient
+# \### Citizen
 
-# \- Doctor
+# 
 
-# \- Admin
+# \- Register and log in.
+
+# \- Submit civic complaints.
+
+# \- Upload complaint images.
+
+# \- Select complaint location.
+
+# \- Track complaint status and history.
+
+# \- Receive real-time notifications.
+
+# 
+
+# \### Employee
+
+# 
+
+# \- View assigned complaints.
+
+# \- Update complaint status.
+
+# \- Add resolution remarks.
+
+# \- Upload resolution proof.
+
+# \- Receive assignment notifications.
+
+# 
+
+# \### Admin
+
+# 
+
+# \- Manage departments and employees.
+
+# \- Manage complaint categories.
+
+# \- Assign complaints to employees.
+
+# \- Monitor complaint progress.
+
+# \- Manage complaint priorities.
+
+# \- Monitor overdue complaints.
+
+# \- View complaint reports and maps.
+
+# 
+
+# \## Core Functionalities
+
+# 
+
+# \### 1. Real-Time Complaint Tracking
+
+# 
+
+# \- Unique complaint tracking ID.
+
+# \- Current complaint status.
+
+# \- Complaint status timeline.
+
+# \- Historical updates and audit trail.
+
+# \- Resolution remarks and proof.
+
+# 
+
+# \### 2. Smart Assignment and SLA Escalation
+
+# 
+
+# \- Department-based complaint routing.
+
+# \- Employee assignment by administrators.
+
+# \- Priority-based complaint management.
+
+# \- Deadline monitoring using Spring Scheduler.
+
+# \- Automatic overdue complaint notifications.
+
+# 
+
+# \### 3. Geo-Based Complaint Mapping
+
+# 
+
+# \- Complaint location using latitude and longitude.
+
+# \- Interactive maps using React Leaflet and OpenStreetMap.
+
+# \- Location-based complaint visualization.
+
+# \- Filtering by category, department and status.
+
+# 
+
+# \### 4. Real-Time Notifications
+
+# 
+
+# \- Event-driven communication using Apache Kafka.
+
+# \- Live browser notifications using WebSocket.
+
+# \- Complaint registration notifications.
+
+# \- Employee assignment notifications.
+
+# \- Complaint status update notifications.
+
+# \- SLA escalation notifications.
+
+# \- Email notifications.
 
 # 
 
@@ -60,107 +216,227 @@
 
 # 
 
-# CareSync follows a microservices architecture consisting of
+# SmartCivic consists of four business microservices and
 
-# four business microservices and two infrastructure applications.
+# two infrastructure applications.
 
 # 
 
-# | Service | Responsibility | Port |
+# &#x20;   React Frontend
+
+# &#x20;         |
+
+# &#x20;         v
+
+# &#x20;   Spring Cloud API Gateway
+
+# &#x20;         |
+
+# &#x20;         +-- Auth \& User Service
+
+# &#x20;         |       +-- user\_db
+
+# &#x20;         |
+
+# &#x20;         +-- Department Service
+
+# &#x20;         |       +-- department\_db
+
+# &#x20;         |
+
+# &#x20;         +-- Complaint Service
+
+# &#x20;         |       +-- complaint\_db
+
+# &#x20;         |
+
+# &#x20;         +-- Notification Service
+
+# &#x20;                 +-- notification\_db
+
+# 
+
+# &#x20;   Eureka Discovery Server
+
+# &#x20;         |
+
+# &#x20;         +-- Service registration and discovery
+
+# 
+
+# &#x20;   Complaint Service
+
+# &#x20;         |
+
+# &#x20;         v
+
+# &#x20;     Apache Kafka
+
+# &#x20;         |
+
+# &#x20;         v
+
+# &#x20;   Notification Service
+
+# &#x20;         |
+
+# &#x20;         +-- WebSocket --> React Frontend
+
+# &#x20;         +-- Email Notifications
+
+# 
+
+# \## Microservices and Port Configuration
+
+# 
+
+# | Application | Responsibility | Port |
 
 # |---|---|---|
 
 # | Discovery Server | Service registration and discovery | 8761 |
 
-# | API Gateway | Request routing and security | 8080 |
+# | API Gateway | Centralized routing and JWT validation | 8080 |
 
-# | Auth Service | Authentication and authorization | 8081 |
+# | Auth \& User Service | Authentication and authorization | 8081 |
 
-# | Payment Service | Payment gateway integration | 8082 |
+# | Notification Service | Kafka and real-time notifications | 8082 |
 
-# | Doctor Service | Doctor profiles and availability | 8083 |
+# | Complaint Service | Complaint management and tracking | 8083 |
 
-# | Appointment Service | Appointment and consultation management | 8084 |
-
-# 
-
-# \## Core Microservices
+# | Department Service | Department and employee management | 8084 |
 
 # 
 
-# \### 1. Auth Service
+# \## Business Microservices
 
 # 
 
-# \- User registration and login
-
-# \- Spring Security integration
-
-# \- JWT generation and validation
-
-# \- BCrypt password hashing
-
-# \- Role-based authorization
-
-# \- User management
+# \### 1. Auth \& User Service
 
 # 
 
-# \### 2. Payment Service
+# \- Citizen registration and login.
+
+# \- Spring Security integration.
+
+# \- JWT generation and validation.
+
+# \- RS256 asymmetric token signing.
+
+# \- BCrypt password hashing.
+
+# \- Role-based access control.
+
+# \- Resource-level authorization.
+
+# \- User profile management.
+
+# \- Account management.
 
 # 
 
-# \- Razorpay Payment Gateway integration
-
-# \- Payment order creation
-
-# \- Payment signature verification
-
-# \- Payment status management
-
-# \- Transaction history
-
-# \- Webhook handling
-
-# \- Duplicate payment prevention
+# \### 2. Department Service
 
 # 
 
-# \### 3. Doctor Service
+# \- Department management.
+
+# \- Employee management.
+
+# \- Complaint category management.
+
+# \- Department and employee mapping.
+
+# \- Category and department mapping.
+
+# \- Employee validation for complaint assignments.
+
+# \- Admin-based authorization.
 
 # 
 
-# \- Doctor profile management
-
-# \- Specialization management
-
-# \- Doctor search and filtering
-
-# \- Consultation fee management
-
-# \- Doctor availability
-
-# \- Doctor profile approval
+# \### 3. Complaint Service
 
 # 
 
-# \### 4. Appointment Service
+# \- Complaint registration.
+
+# \- Complaint image and location management.
+
+# \- Department routing.
+
+# \- Employee assignment.
+
+# \- Priority and status management.
+
+# \- Complaint tracking and history.
+
+# \- SLA deadline monitoring.
+
+# \- Kafka event publishing.
+
+# \- Optimistic locking.
+
+# \- Resolution proof management.
 
 # 
 
-# \- Appointment booking
+# \### 4. Notification Service
 
-# \- Appointment slot reservation
+# 
 
-# \- Double-booking prevention
+# \- Kafka event consumption.
 
-# \- Appointment confirmation
+# \- Real-time WebSocket notifications.
 
-# \- Cancellation and rescheduling
+# \- Persistent notification history.
 
-# \- Consultation status management
+# \- Unread notification count.
 
-# \- Appointment history
+# \- Mark-as-read functionality.
+
+# \- Email notifications.
+
+# \- Duplicate event handling.
+
+# \- Retry and failure handling.
+
+# 
+
+# \## Infrastructure Applications
+
+# 
+
+# \### Eureka Discovery Server
+
+# 
+
+# \- Centralized service registry.
+
+# \- Dynamic service discovery.
+
+# \- Service instance registration.
+
+# \- Heartbeat monitoring.
+
+# 
+
+# \### API Gateway
+
+# 
+
+# \- Centralized API entry point.
+
+# \- Request routing.
+
+# \- JWT validation.
+
+# \- CORS configuration.
+
+# \- Request correlation IDs.
+
+# \- Integration with Eureka and LoadBalancer.
 
 # 
 
@@ -168,121 +444,65 @@
 
 # 
 
-# \### Frontend
+# | Category | Technology |
 
-# 
+# |---|---|
 
-# \- React.js
+# | Language | Java 21 LTS, JavaScript |
 
-# \- Bootstrap
+# | Backend | Spring Boot 4.0.10 |
 
-# \- Axios
+# | Microservices | Spring Cloud 2025.1.5 |
 
-# 
+# | Frontend | React.js, HTML, CSS |
 
-# \### Backend
+# | UI and Routing | Bootstrap or Material UI, React Router |
 
-# 
+# | API Communication | Axios |
 
-# \- Java
+# | ORM | Spring Data JPA, Hibernate |
 
-# \- Spring Boot
+# | Database | MySQL |
 
-# \- Spring Data JPA
+# | Authentication | Spring Security, JWT (RS256) |
 
-# \- Hibernate
+# | Password Security | BCrypt |
 
-# 
+# | Authorization | RBAC and resource-level authorization |
 
-# \### Security
+# | Service Discovery | Netflix Eureka |
 
-# 
+# | API Gateway | Spring Cloud Gateway |
 
-# \- Spring Security
+# | Inter-Service Communication | OpenFeign |
 
-# \- JWT
+# | Load Balancing | Spring Cloud LoadBalancer |
 
-# \- BCrypt
+# | Fault Tolerance | Resilience4j |
 
-# \- Role-Based Access Control (RBAC)
+# | Messaging | Apache Kafka |
 
-# \- Resource-level authorization
+# | Live Notifications | Spring WebSocket |
 
-# 
+# | Email | JavaMailSender |
 
-# \### Microservices Technologies
+# | Scheduling | Spring Scheduler |
 
-# 
+# | Maps | React Leaflet, OpenStreetMap |
 
-# \- Netflix Eureka
+# | Monitoring | Spring Boot Actuator |
 
-# \- Spring Cloud Gateway
+# | API Documentation | Swagger / OpenAPI |
 
-# \- Spring HTTP Service Client
+# | Build Tool | Maven |
 
-# \- Resilience4j Circuit Breaker
+# | Testing | JUnit, Mockito, Postman |
 
-# 
+# | IDE | Spring Tool Suite, VS Code |
 
-# \### Database
+# | Version Control | Git and GitHub |
 
-# 
-
-# \- MySQL
-
-# \- Database per Service Pattern
-
-# 
-
-# \### Payment Gateway
-
-# 
-
-# \- Razorpay Test Mode
-
-# 
-
-# \### Development and Testing Tools
-
-# 
-
-# \- Spring Tool Suite (STS)
-
-# \- Visual Studio Code
-
-# \- Postman
-
-# \- JUnit
-
-# \- Mockito
-
-# \- Git and GitHub
-
-# \- Docker and Docker Compose
-
-# 
-
-# \## Application Workflow
-
-# 
-
-# 1\. Patient registration and login.
-
-# 2\. Search doctors by specialization.
-
-# 3\. Check available appointment slots.
-
-# 4\. Temporarily reserve an appointment slot.
-
-# 5\. Pay consultation fees using Razorpay.
-
-# 6\. Verify payment on the backend.
-
-# 7\. Confirm appointment.
-
-# 8\. Doctor completes consultation.
-
-# 9\. Patient views appointment and payment history.
+# | Deployment | Docker, Docker Compose |
 
 # 
 
@@ -290,21 +510,287 @@
 
 # 
 
-# Each business microservice manages its own database.
+# SmartCivic follows the Database per Service design pattern.
 
 # 
 
-# | Microservice | Database |
+# Each business microservice owns its database and is responsible
+
+# for its data management.
+
+# 
+
+# | Microservice | Database | Entities |
+
+# |---|---|---|
+
+# | Auth \& User | user\_db | User |
+
+# | Department | department\_db | Department, Employee, Category |
+
+# | Complaint | complaint\_db | Complaint, ComplaintUpdate |
+
+# | Notification | notification\_db | Notification |
+
+# 
+
+# \## Core Database Entities
+
+# 
+
+# The initial system consists of seven main entities.
+
+# 
+
+# 1\. User
+
+# 2\. Department
+
+# 3\. Employee
+
+# 4\. Category
+
+# 5\. Complaint
+
+# 6\. ComplaintUpdate
+
+# 7\. Notification
+
+# 
+
+# Cross-service entity references are stored as IDs rather than
+
+# cross-database foreign keys.
+
+# 
+
+# \## Complaint Lifecycle
+
+# 
+
+# &#x20;   SUBMITTED
+
+# &#x20;       |
+
+# &#x20;       v
+
+# &#x20;   UNDER\_REVIEW
+
+# &#x20;       |
+
+# &#x20;       v
+
+# &#x20;   ASSIGNED
+
+# &#x20;       |
+
+# &#x20;       v
+
+# &#x20;   IN\_PROGRESS
+
+# &#x20;       |
+
+# &#x20;       v
+
+# &#x20;   RESOLVED
+
+# &#x20;       |
+
+# &#x20;       v
+
+# &#x20;   CLOSED
+
+# 
+
+# Complaint status transitions are validated by the backend.
+
+# 
+
+# Status changes and complaint history are stored within the
+
+# same local database transaction.
+
+# 
+
+# \## Complaint Priorities
+
+# 
+
+# \- LOW
+
+# \- MEDIUM
+
+# \- HIGH
+
+# \- URGENT
+
+# 
+
+# \## Inter-Service Communication
+
+# 
+
+# \### Synchronous Communication
+
+# 
+
+# OpenFeign is used for REST-based communication between
+
+# microservices.
+
+# 
+
+# Spring Cloud LoadBalancer and Resilience4j provide service
+
+# instance selection and fault tolerance.
+
+# 
+
+# \### Asynchronous Communication
+
+# 
+
+# Apache Kafka is used for event-driven communication between
+
+# Complaint Service and Notification Service.
+
+# 
+
+# | Kafka Topic | Producer | Consumer |
+
+# |---|---|---|
+
+# | complaint.created | Complaint Service | Notification Service |
+
+# | complaint.assigned | Complaint Service | Notification Service |
+
+# | complaint.status.updated | Complaint Service | Notification Service |
+
+# | complaint.overdue | Complaint Service | Notification Service |
+
+# 
+
+# Notification processing will use unique event IDs and
+
+# idempotent consumers to prevent duplicate notifications.
+
+# 
+
+# \## Security Architecture
+
+# 
+
+# \- Spring Security and JWT authentication.
+
+# \- RS256 asymmetric token signing.
+
+# \- BCrypt password encryption through hashing.
+
+# \- Role-based access control.
+
+# \- Resource-level authorization.
+
+# \- JWT validation at API Gateway and protected services.
+
+# \- Request validation using Jakarta Bean Validation.
+
+# \- Global exception handling.
+
+# \- Secure internal service endpoints.
+
+# \- Authenticated WebSocket connections.
+
+# \- Environment-based secret management.
+
+# 
+
+# Public registration will only create CITIZEN accounts.
+
+# 
+
+# Employee and administrator accounts must be provisioned
+
+# through authorized workflows.
+
+# 
+
+# \## Authorization Matrix
+
+# 
+
+# | Operation | Citizen | Employee | Admin |
+
+# |---|---|---|---|
+
+# | Submit complaint | Yes | No | No |
+
+# | View complaints | Own only | Assigned only | All |
+
+# | Update complaint status | No | Assigned only | Authorized |
+
+# | Assign employee | No | No | Yes |
+
+# | Manage departments | No | No | Yes |
+
+# | View notifications | Own only | Own only | Own only |
+
+# 
+
+# \## Application Workflow
+
+# 
+
+# 1\. Citizen registers and logs in.
+
+# 2\. Citizen submits a complaint with an image and location.
+
+# 3\. System generates a unique complaint ID.
+
+# 4\. Complaint is routed to the relevant department.
+
+# 5\. Administrator assigns an employee.
+
+# 6\. Kafka publishes a complaint assignment event.
+
+# 7\. Notification Service notifies the employee.
+
+# 8\. Employee updates complaint progress.
+
+# 9\. Citizen receives real-time updates through WebSocket.
+
+# 10\. Employee resolves the complaint.
+
+# 11\. Citizen views the final complaint status and history.
+
+# 
+
+# \## API Overview
+
+# 
+
+# | Service | Base API Path |
 
 # |---|---|
 
-# | Auth Service | auth\_db |
+# | Auth \& User Service | /api/users |
 
-# | Payment Service | payment\_db |
+# | Department Service | /api/departments |
 
-# | Doctor Service | doctor\_db |
+# | Category Management | /api/categories |
 
-# | Appointment Service | appointment\_db |
+# | Employee Management | /api/employees |
+
+# | Complaint Service | /api/complaints |
+
+# | Notification Service | /api/notifications |
+
+# 
+
+# WebSocket endpoint: /ws/notifications
+
+# 
+
+# All public API requests will be routed through the API Gateway.
 
 # 
 
@@ -312,31 +798,71 @@
 
 # 
 
-# &#x20;   CareSync/
+# &#x20;   SmartCivic/
 
-# &#x20;   ├── backend/
+# &#x20;   |-- backend/
 
-# &#x20;   │   ├── discovery-server/
+# &#x20;   |   |-- discovery-server/
 
-# &#x20;   │   ├── api-gateway/
+# &#x20;   |   |-- api-gateway/
 
-# &#x20;   │   ├── auth-service/
+# &#x20;   |   |-- auth-service/
 
-# &#x20;   │   ├── payment-service/
+# &#x20;   |   |-- department-service/
 
-# &#x20;   │   ├── doctor-service/
+# &#x20;   |   |-- complaint-service/
 
-# &#x20;   │   └── appointment-service/
+# &#x20;   |   |-- notification-service/
 
-# &#x20;   ├── frontend/
+# &#x20;   |-- frontend/
 
-# &#x20;   ├── database/
+# &#x20;   |-- database/
 
-# &#x20;   ├── docs/
+# &#x20;   |-- docs/
 
-# &#x20;   ├── .gitignore
+# &#x20;   |-- docker-compose.yml
 
-# &#x20;   └── README.md
+# &#x20;   |-- .gitignore
+
+# &#x20;   |-- README.md
+
+# 
+
+# Docker Compose and other deployment files will be added
+
+# during the deployment phase.
+
+# 
+
+# \## Standard Backend Package Structure
+
+# 
+
+# &#x20;   com.smartcivic.servicename/
+
+# &#x20;   |-- config/
+
+# &#x20;   |-- controller/
+
+# &#x20;   |-- dto/
+
+# &#x20;   |-- entity/
+
+# &#x20;   |-- repository/
+
+# &#x20;   |-- service/
+
+# &#x20;   |-- exception/
+
+# &#x20;   |-- client/
+
+# &#x20;   |-- messaging/
+
+# 
+
+# Packages will be created according to each service's
+
+# responsibilities.
 
 # 
 
@@ -348,23 +874,27 @@
 
 # 
 
-# \- Auth Service
+# \- Auth \& User Service.
 
-# \- Authentication and authorization
+# \- Authentication and authorization.
 
-# \- Spring Security and JWT
+# \- Spring Security, JWT and BCrypt.
 
-# \- Payment Service
+# \- Eureka Discovery Server.
 
-# \- Razorpay integration
+# \- Spring Cloud API Gateway.
 
-# \- Eureka Discovery Server
+# \- Spring Cloud LoadBalancer.
 
-# \- API Gateway
+# \- Resilience4j.
 
-# \- Resilience4j
+# \- Kafka infrastructure and consumers.
 
-# \- Authentication and payment UI
+# \- Notification Service.
+
+# \- WebSocket and email notifications.
+
+# \- Authentication and notification frontend.
 
 # 
 
@@ -372,17 +902,25 @@
 
 # 
 
-# \- Doctor Service
+# \- Department Service.
 
-# \- Appointment Service
+# \- Department, employee and category management.
 
-# \- Doctor availability management
+# \- Complaint Service.
 
-# \- Appointment scheduling
+# \- Complaint submission and assignment.
 
-# \- Consultation management
+# \- Complaint tracking and audit history.
 
-# \- Patient and doctor dashboards
+# \- SLA escalation.
+
+# \- Kafka event producers.
+
+# \- Complaint status management.
+
+# \- Citizen, employee and admin dashboards.
+
+# \- Complaint mapping and image uploads.
 
 # 
 
@@ -390,55 +928,173 @@
 
 # 
 
-# \- System architecture
+# \- System architecture and API contracts.
 
-# \- Database design
+# \- Database design.
 
-# \- Inter-service communication
+# \- Security enforcement.
 
-# \- GitHub collaboration
+# \- Integration testing.
 
-# \- Frontend and backend integration
+# \- GitHub collaboration and code reviews.
 
-# \- Testing and debugging
+# \- Docker and Docker Compose.
 
-# \- Docker and deployment
-
-# \- Project documentation
+# \- Project documentation.
 
 # 
 
-# \## Development Strategy
+# \## Git Branching Strategy
 
 # 
 
-# \- Shared GitHub repository (Monorepo).
+# \- main: Stable release branch.
 
-# \- Independent Spring Boot applications.
+# \- develop: Integrated development branch.
 
-# \- Feature-based development branches.
-
-# \- Pull requests and code reviews.
-
-# \- Independent database ownership.
-
-# \- REST-based inter-service communication.
+# \- feature/\*: Individual feature development.
 
 # 
 
-# \## Security and Privacy
+# All features will be developed in separate branches,
+
+# reviewed through pull requests and merged into develop.
 
 # 
 
-# \- Passwords will be securely hashed.
+# \## Local Development
 
-# \- Sensitive credentials will not be committed to GitHub.
+# 
 
-# \- Protected APIs will enforce authentication and authorization.
+# \### Prerequisites
 
-# \- Only fictional patient data will be used for development.
+# 
 
-# \- Payments will be processed in Razorpay Test Mode.
+# \- Java 21 JDK
+
+# \- Node.js LTS and npm
+
+# \- MySQL
+
+# \- Git
+
+# \- Docker and Docker Compose
+
+# \- Spring Tool Suite or another Java IDE
+
+# 
+
+# \### Run Discovery Server
+
+# 
+
+# From the repository root on Windows:
+
+# 
+
+# &#x20;   cd backend\\discovery-server
+
+# &#x20;   mvnw.cmd spring-boot:run
+
+# 
+
+# Eureka Dashboard:
+
+# 
+
+# &#x20;   http://localhost:8761
+
+# 
+
+# Additional service setup instructions will be added as
+
+# development progresses.
+
+# 
+
+# \## Testing Strategy
+
+# 
+
+# \- Unit testing using JUnit and Mockito.
+
+# \- Spring Boot integration testing.
+
+# \- REST API testing using Postman.
+
+# \- Authentication and authorization testing.
+
+# \- Inter-service communication testing.
+
+# \- Kafka event processing testing.
+
+# \- Duplicate notification testing.
+
+# \- Circuit breaker and service failure testing.
+
+# \- End-to-end application workflow testing.
+
+# 
+
+# \## Deployment Strategy
+
+# 
+
+# \- Docker container for each Spring Boot application.
+
+# \- Docker Compose for local deployment.
+
+# \- Service-specific database configuration.
+
+# \- Kafka infrastructure.
+
+# \- Environment variables for sensitive configuration.
+
+# \- Persistent volumes for databases and broker data.
+
+# \- Service health checks.
+
+# \- Optional cloud deployment.
+
+# 
+
+# \## Development Roadmap
+
+# 
+
+# \- \[x] GitHub repository initialization
+
+# \- \[x] Initial project structure
+
+# \- \[x] Eureka Discovery Server implementation
+
+# \- \[ ] SmartCivic migration verification
+
+# \- \[ ] Spring Cloud API Gateway
+
+# \- \[ ] Auth \& User Service
+
+# \- \[ ] Department Service
+
+# \- \[ ] Complaint Service
+
+# \- \[ ] Notification Service
+
+# \- \[ ] Apache Kafka integration
+
+# \- \[ ] WebSocket integration
+
+# \- \[ ] SLA escalation
+
+# \- \[ ] Geo-based complaint mapping
+
+# \- \[ ] React frontend
+
+# \- \[ ] Integration and security testing
+
+# \- \[ ] Docker deployment
+
+# \- \[ ] Final documentation
 
 # 
 
@@ -446,7 +1102,7 @@
 
 # 
 
-# Under Development
+# Under Active Development
 
 # 
 
@@ -460,7 +1116,7 @@
 
 # 
 
-# Developed as a CDAC project.
+# Developed as a C-DAC academic project.
 
-
+# 
 
